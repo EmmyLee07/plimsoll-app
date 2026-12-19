@@ -23,10 +23,9 @@ import type {
   NetworkConfig,
   ReporterInfo,
   ReserveReport,
-  Role,
   SupplySnapshot,
-  Tier,
 } from "./types";
+import { Role, Tier } from "./types";
 
 // Read-only simulations need a syntactically valid source; it is never funded
 // or used to sign.
@@ -407,6 +406,49 @@ export class PlimsollContracts extends ContractClient {
     return opt(await this.read(this.registry, "get_reporter", [addr(address)]), decodeReporter);
   }
 
+  /**
+   * Share of total coverage, in percent, that a reporter has contributed to an asset.
+   *
+   * Reads every report for the asset, sums the reserves each report carries, and
+   * divides the reporter's latest report at or above `minTier` by the total reserves
+   * from the coverage ledger at that tier.
+   *
+   * Returns 0 when the reporter has not posted a report at or above `minTier`, or
+   * when the coverage ledger has no reading yet.
+   *
+   * @param reporter The on-chain Stellar address of the reporter.
+   * @param sac The Stellar Asset Contract address of the asset.
+   * @param minTier The weakest tier to count; defaults to {@link Tier.Transcribed}.
+   * @returns The reporter's share of total reserves as a percent, e.g. `25.0` for a quarter.
+   *
+   * @example
+   * ```ts
+   * const share = await plimsoll.getReporterContributionPct(
+   *   "GBIE3ANCRVCBWETUZXWYKRMP27LQVJHX757XXAQUT3LYHVTNFPPPXEY4",
+   *   TESTNET.assets.PUSD!.sac,
+   * );
+   * console.log(share.toFixed(1)); // e.g. "100.0" when the issuer is the only reporter
+   * ```
+   */
+  async getReporterContributionPct(
+    reporter: string,
+    sac: string,
+    minTier: Tier = Tier.Transcribed,
+  ): Promise<number> {
+    const reports = await this.getReports(sac);
+    const cov = await this.coverage(sac, minTier);
+    if (!cov || cov.reserves === 0n) return 0;
+
+    // Latest report by this reporter at or above minTier.
+    let reporterAmount = 0n;
+    for (const r of reports) {
+      if (r.reporter === reporter && r.tier >= minTier) {
+        reporterAmount = r.amount;
+      }
+    }
+    return Number((reporterAmount * 100n) / cov.reserves);
+  }
+
   async registryAdmin(): Promise<string> {
     return String(await this.read(this.registry, "admin", []));
   }
@@ -527,20 +569,6 @@ export class PlimsollContracts extends ContractClient {
 
   async prepareRevoke(admin: string, reporter: string, opts?: PrepareOptions): Promise<string> {
     return this.prepare(admin, this.registry.call("revoke", addr(reporter)), opts);
-  }
-
-  /** Prepare a dispute_report transaction on the coverage ledger. */
-  async prepareDisputeReport(
-    disputer: string,
-    sac: string,
-    tier: Tier,
-    opts?: PrepareOptions,
-  ): Promise<string> {
-    return this.prepare(
-      disputer,
-      this.ledger.call("dispute_report", addr(disputer), addr(sac), u32(tier)),
-      opts,
-    );
   }
 
   /** Submit a signed transaction and wait for it to land. Returns the hash. */
