@@ -116,6 +116,8 @@ describe("metadata routes", () => {
     config.indexerUrl = "https://indexer.example";
     const entries = await sitemap();
     expect(entries).toHaveLength(PUBLIC_ROUTES.length);
-    expect(entries.map((entry) => entry.url)).toEqual(PUBLIC_ROUTES.map((route) => publicUrl(route)));
+    expect(entries.map((entry) => entry.url)).toEqual(
+      PUBLIC_ROUTES.map((route) => publicUrl(route)),
+    );
   });
 });

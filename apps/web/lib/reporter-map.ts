@@ -38,7 +38,13 @@ export const COUNTRIES: readonly CountryInfo[] = [
   { code: "ET", name: "Ethiopia", latitude: 9.1, longitude: 40.5 },
   { code: "FI", name: "Finland", latitude: 61.9, longitude: 25.7 },
   { code: "FR", name: "France", latitude: 46.6, longitude: 1.9 },
-  { code: "GB", name: "United Kingdom", latitude: 54.0, longitude: -2.0, aliases: ["UK", "Great Britain"] },
+  {
+    code: "GB",
+    name: "United Kingdom",
+    latitude: 54.0,
+    longitude: -2.0,
+    aliases: ["UK", "Great Britain"],
+  },
   { code: "GH", name: "Ghana", latitude: 7.9, longitude: -1.0 },
   { code: "GR", name: "Greece", latitude: 39.1, longitude: 21.8 },
   { code: "HK", name: "Hong Kong", latitude: 22.3, longitude: 114.2 },
@@ -71,7 +77,13 @@ export const COUNTRIES: readonly CountryInfo[] = [
   { code: "TW", name: "Taiwan", latitude: 23.7, longitude: 121.0 },
   { code: "TZ", name: "Tanzania", latitude: -6.4, longitude: 34.9 },
   { code: "UA", name: "Ukraine", latitude: 48.4, longitude: 31.2 },
-  { code: "US", name: "United States", latitude: 39.8, longitude: -98.6, aliases: ["USA", "United States of America"] },
+  {
+    code: "US",
+    name: "United States",
+    latitude: 39.8,
+    longitude: -98.6,
+    aliases: ["USA", "United States of America"],
+  },
   { code: "VE", name: "Venezuela", latitude: 6.4, longitude: -66.6 },
   { code: "VN", name: "Vietnam", latitude: 14.1, longitude: 108.3 },
   { code: "ZA", name: "South Africa", latitude: -30.6, longitude: 22.9 },
@@ -127,9 +139,7 @@ export interface ReporterDistribution {
  * own name. Reporters without a country are returned separately so the page
  * can say how many are unlocated.
  */
-export function groupReportersByCountry(
-  list: readonly IndexerReporter[],
-): ReporterDistribution {
+export function groupReportersByCountry(list: readonly IndexerReporter[]): ReporterDistribution {
   const groups = new Map<string, CountryGroup>();
   const unlocated: IndexerReporter[] = [];
 
