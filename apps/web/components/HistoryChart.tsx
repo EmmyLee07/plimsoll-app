@@ -94,8 +94,8 @@ export function HistoryChart({
       >
         <defs>
           <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--sea)" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="var(--sea)" stopOpacity="0.03" />
+            <stop offset="0%" stopColor="var(--chart-line)" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="var(--chart-line)" stopOpacity="0.03" />
           </linearGradient>
           <clipPath id="chart-clip">
             <rect x={PAD.left} y={PAD.top} width={INNER_W} height={INNER_H} />
@@ -112,7 +112,7 @@ export function HistoryChart({
                 y1={y}
                 x2={PAD.left + INNER_W}
                 y2={y}
-                stroke="var(--line)"
+                stroke="var(--chart-grid)"
                 strokeWidth="1"
               />
               <text
@@ -121,7 +121,7 @@ export function HistoryChart({
                 textAnchor="end"
                 dominantBaseline="middle"
                 fontSize="11"
-                fill="var(--ink-3)"
+                fill="var(--chart-axis)"
               >
                 {bpsPct(bps, 0)}
               </text>
@@ -135,7 +135,7 @@ export function HistoryChart({
           y1={yOf(10_000).toFixed(1)}
           x2={PAD.left + INNER_W}
           y2={yOf(10_000).toFixed(1)}
-          stroke="var(--ok)"
+          stroke="var(--chart-ref)"
           strokeWidth="1"
           strokeDasharray="4 3"
           opacity="0.6"
@@ -148,7 +148,7 @@ export function HistoryChart({
         <path
           d={pathD}
           fill="none"
-          stroke="var(--sea)"
+          stroke="var(--chart-line)"
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -162,7 +162,7 @@ export function HistoryChart({
             cx={xOf(p.t).toFixed(1)}
             cy={yOf(p.bps).toFixed(1)}
             r="3"
-            fill="var(--sea)"
+            fill="var(--chart-point)"
           >
             <title>
               {formatUtcFull(p.t)}: {bpsPct(p.bps)}
@@ -181,7 +181,7 @@ export function HistoryChart({
               y={PAD.top + INNER_H + 16}
               textAnchor="middle"
               fontSize="11"
-              fill="var(--ink-3)"
+              fill="var(--chart-axis)"
             >
               {formatUtcDate(p.t)}
             </text>
@@ -194,7 +194,7 @@ export function HistoryChart({
           y={PAD.top + INNER_H + 32}
           textAnchor="end"
           fontSize="10"
-          fill="var(--ink-3)"
+          fill="var(--chart-axis)"
         >
           UTC
         </text>
@@ -205,7 +205,7 @@ export function HistoryChart({
           y1={PAD.top}
           x2={PAD.left}
           y2={PAD.top + INNER_H}
-          stroke="var(--line)"
+          stroke="var(--chart-grid)"
           strokeWidth="1"
         />
         <line
@@ -213,7 +213,7 @@ export function HistoryChart({
           y1={PAD.top + INNER_H}
           x2={PAD.left + INNER_W}
           y2={PAD.top + INNER_H}
-          stroke="var(--line)"
+          stroke="var(--chart-grid)"
           strokeWidth="1"
         />
       </svg>
