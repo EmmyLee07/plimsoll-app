@@ -255,6 +255,42 @@ console.log(breakdown.liquidity_pools, breakdown.claimable_balances); // smalles
 The same check works for a reserve report: download `report.docUri` and
 compare it with `matchesHash(bytes, report.docHash)`.
 
+## Retries
+
+Every RPC call a client makes (`simulateTransaction`, `getAccount`,
+`prepareTransaction` and `sendTransaction`) is retried when it fails for a
+transient reason: a network error, a timeout, a 429 rate limit or a 5xx answer.
+A contract error or any other 4xx answer is returned at once, because another
+attempt cannot change it. `submit` also retries a `TRY_AGAIN_LATER` answer and
+never retries `ERROR`.
+
+The default is three retries, waiting 500 ms and doubling the wait each time,
+up to 30 seconds. Configure it on the client, or override it for one `submit`:
+
+```ts
+import { PlimsollContracts, TESTNET } from "@plimsoll/sdk";
+
+const plimsoll = new PlimsollContracts(TESTNET, {
+  retries: 5,
+  initialDelayMs: 250,
+  maxDelayMs: 8_000,
+  backoffFactor: 2,
+  jitter: 0.2,
+  onRetry: ({ attempt, delayMs, error }) =>
+    console.warn(`RPC retry ${attempt} in ${delayMs}ms`, error),
+});
+
+// A transaction signed by your wallet.
+const signedXdr = "AAAA...";
+
+await plimsoll.submit(signedXdr, { retries: 1, retryDelayMs: 100 });
+```
+
+`CoveredVaultClient` takes the same policy as its third argument. Pass a
+`signal` to cancel a pending call or the wait between attempts. `retry`,
+`computeBackoffDelay` and `isRetryableError` are exported for your own RPC
+calls.
+
 ## Examples are compiled
 
 Each code block above is a file in [`examples/`](https://github.com/plimsoll-protocol/plimsoll-app/tree/main/packages/sdk/examples), typechecked against

@@ -258,6 +258,11 @@ export abstract class ContractClient {
     return this._server;
   }
 
+  /** Runs one RPC call under the client's retry policy. */
+  protected rpc<T>(call: () => Promise<T>): Promise<T> {
+    return retry(call, this.retryPolicy);
+  }
+
   protected read(contract: Contract, method: string, args: xdr.ScVal[]): Promise<unknown> {
     const key = `${contract.contractId()}|${method}|${args
       .map((a) => a.toXDR("base64"))
@@ -352,8 +357,10 @@ export abstract class ContractClient {
   }
 
   private async buildSimulationTx(op: xdr.Operation, opts: SimulateOptions) {
-    const account = opts.source
-      ? await this.server.getAccount(opts.source)
+    // Bound to a local so the narrowing survives into the retried closure.
+    const source = opts.source;
+    const account = source
+      ? await this.rpc(() => this.server.getAccount(source))
       : new Account(READ_SOURCE, "0");
     return new TransactionBuilder(account, {
       fee: String(opts.fee ?? BASE_FEE),
@@ -391,7 +398,7 @@ export abstract class ContractClient {
     opts: PrepareOptions = {},
   ): Promise<string[]> {
     if (ops.length === 0) throw new Error("Cannot prepare a batch with no operations");
-    const account = await this.server.getAccount(source);
+    const account = await this.rpc(() => this.server.getAccount(source));
     const prepared: string[] = [];
     for (const [index, op] of ops.entries()) {
       // Reusing the same Account object makes TransactionBuilder assign the
@@ -404,7 +411,7 @@ export abstract class ContractClient {
         .setTimeout(opts.timeoutSeconds ?? 300)
         .build();
       try {
-        prepared.push((await this.server.prepareTransaction(tx)).toXDR());
+        prepared.push((await this.rpc(() => this.server.prepareTransaction(tx))).toXDR());
       } catch (err) {
         const detail = err instanceof Error ? err.message : String(err);
         throw new ContractCallError(
