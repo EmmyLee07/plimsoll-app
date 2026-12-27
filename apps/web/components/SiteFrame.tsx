@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { config } from "../lib/config";
+import { AnnouncementBanner } from "./AnnouncementBanner";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { BackToTop } from "./BackToTop";
 import { Footer, Header } from "./SiteChrome";
@@ -19,6 +21,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             Skip to main content
           </a>
           <Header />
+          <AnnouncementBanner announcement={config.announcement} />
         </>
       ) : null}
       <main id="main-content" className={embedded ? "widget-main" : undefined} tabIndex={-1}>
