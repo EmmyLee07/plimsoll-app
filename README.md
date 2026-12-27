@@ -54,6 +54,8 @@ Because it is a static export, it runs on any static host.
 | `/badge/?sac=…` | Compact reserve-coverage badge for embedding in an iframe |
 | `/report/` | Connect a Stellar wallet (Freighter, xBull, Albedo, Lobstr or Hana), hash a document locally, sign and post a reserve report. Shows the tier you will get before you sign. |
 | `/list/` | List any classic asset; deploys its Stellar Asset Contract first if it has none |
+| `/stake/` | View reporter stake and dispute lock; registry admin deposits/withdraws tracked stake |
+| `/asset/` watch | Set a personal coverage alert threshold (bps) per watched asset |
 | `/integrate/` | How to call `is_covered` from Rust, TypeScript and the CLI |
 
 ## Quick start
@@ -115,6 +117,10 @@ const ok = await plimsoll.isCovered(TESTNET.assets.PUSD.sac, 10_000, 7 * 86_400,
 | `NEXT_PUBLIC_CHAIN_ASSETS` | PUSD,USDC SACs | Assets shown when reading from chain |
 | `NEXT_PUBLIC_EXPLORER_URL` | Stellar Expert for the network passphrase | Explorer links |
 | `NEXT_PUBLIC_BASE_PATH` | empty | Set to `/plimsoll-app` for GitHub Pages |
+| `NEXT_PUBLIC_ANNOUNCEMENT` | empty | Protocol-wide banner message; empty hides the banner |
+| `NEXT_PUBLIC_ANNOUNCEMENT_VARIANT` | `info` | Banner style: `info`, `warning` or `critical` |
+| `NEXT_PUBLIC_ANNOUNCEMENT_HREF` | empty | Optional http(s) link shown with the announcement |
+| `NEXT_PUBLIC_ANNOUNCEMENT_LINK_LABEL` | `Read more` | Link text for the announcement link |
 
 ## Contributing
 
