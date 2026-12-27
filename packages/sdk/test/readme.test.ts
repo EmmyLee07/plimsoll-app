@@ -17,6 +17,7 @@ describe("README", () => {
       "compose.ts",
       "indexer.ts",
       "read.ts",
+      "retry.ts",
       "verify.ts",
     ]);
   });

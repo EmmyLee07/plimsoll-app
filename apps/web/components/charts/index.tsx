@@ -1,6 +1,10 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { ChartImage, type ChartImageSource } from "./ChartImage";
+
+export { ChartImage, ChartImageFrame, ChartPlaceholder } from "./ChartImage";
+export type { ChartImageProps, ChartImageSource } from "./ChartImage";
 
 export interface BarDataPoint {
   label: string;
@@ -24,10 +28,19 @@ function chartColor(name: string, fallback: string): string {
   return resolved || fallback;
 }
 
-export function ChartBar({ data, height = 280 }: { data: BarDataPoint[]; height?: number }) {
+export function ChartBar({
+  data,
+  height = 280,
+  image,
+}: {
+  data: BarDataPoint[];
+  height?: number;
+  image?: ChartImageSource;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (image) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -82,7 +95,19 @@ export function ChartBar({ data, height = 280 }: { data: BarDataPoint[]; height?
     ctx.lineTo(padding.left, padding.top + chartHeight);
     ctx.lineTo(width - padding.right, padding.top + chartHeight);
     ctx.stroke();
-  }, [data, height]);
+  }, [data, height, image]);
+
+  if (image) {
+    return (
+      <ChartImage
+        src={image.src}
+        alt={image.alt ?? "Bar chart of reports per day"}
+        width={image.width ?? 640}
+        height={image.height ?? height}
+        blurDataUrl={image.blurDataUrl}
+      />
+    );
+  }
 
   return <canvas ref={canvasRef} role="img" aria-label="Bar chart of reports per day" />;
 }
@@ -90,13 +115,16 @@ export function ChartBar({ data, height = 280 }: { data: BarDataPoint[]; height?
 export function ChartPie({
   data,
   height = 280,
+  image,
 }: {
   data: { label: string; value: number; color: string }[];
   height?: number;
+  image?: ChartImageSource;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (image) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -158,7 +186,19 @@ export function ChartPie({
       ctx.fillStyle = chartColor("--chart-axis", "#44515f");
       ctx.fillText(`${d.label} (${d.value})`, x + 18, legendY);
     });
-  }, [data, height]);
+  }, [data, height, image]);
+
+  if (image) {
+    return (
+      <ChartImage
+        src={image.src}
+        alt={image.alt ?? "Pie chart of tier distribution"}
+        width={image.width ?? 640}
+        height={image.height ?? height}
+        blurDataUrl={image.blurDataUrl}
+      />
+    );
+  }
 
   return <canvas ref={canvasRef} role="img" aria-label="Pie chart of tier distribution" />;
 }
