@@ -127,11 +127,7 @@ function checkFile(file) {
 }
 
 function main() {
-  const files = [
-    BASE,
-    ...discover(join(ROOT, "apps")),
-    ...discover(join(ROOT, "packages")),
-  ].sort();
+  const files = [BASE, ...discover(join(ROOT, "apps")), ...discover(join(ROOT, "packages"))].sort();
 
   let failed = 0;
   for (const file of files) {
