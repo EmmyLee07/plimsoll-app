@@ -6,15 +6,18 @@ import { config } from "../lib/config";
 import { AnnouncementBanner } from "./AnnouncementBanner";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { BackToTop } from "./BackToTop";
+import { OfflineBanner } from "./OfflineBanner";
 import { Footer, Header } from "./SiteChrome";
 import { PwaRegistration } from "./PwaRegistration";
+import { ThemeProvider } from "./ThemeProvider";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const embedded = pathname === "/widget" || pathname === "/widget/";
 
   return (
-    <>
+    <ThemeProvider>
+      <OfflineBanner />
       {!embedded ? (
         <>
           <a href="#main-content" className="skip-link">
@@ -33,6 +36,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       {!embedded ? <CookieConsentBanner /> : null}
       {!embedded ? <BackToTop /> : null}
       {!embedded ? <PwaRegistration /> : null}
-    </>
+    </ThemeProvider>
   );
 }

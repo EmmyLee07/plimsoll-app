@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SiteFrame } from "@/components/SiteFrame";
 import { config } from "@/lib/config";
 import { buildCsp } from "@/lib/csp";
+import { CHART_PALETTE_SCRIPT } from "@/lib/chart-palette";
 import { serializeJsonLd, siteJsonLd } from "@/lib/jsonld";
 import { MAINNET_HORIZON } from "@/lib/mainnet";
 import { siteMetadata } from "@/lib/metadata";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd()) }}
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CHART_PALETTE_SCRIPT }} />
         {csp ? <meta httpEquiv="Content-Security-Policy" content={csp} /> : null}
       </head>
       <body>
