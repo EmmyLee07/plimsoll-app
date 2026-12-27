@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AssetCard } from "@/components/AssetCard";
+import { JsonLd } from "@/components/JsonLd";
+import { PullToRefresh } from "@/components/PullToRefresh";
 import { VirtualizedAssetGrid } from "@/components/VirtualizedAssetGrid";
 import { CoverageLegend, Skeleton, TierLegend, nowSecs } from "@/components/ui";
 import { RefreshControls } from "@/components/RefreshControls";
@@ -15,6 +17,7 @@ import {
   toggleSelection,
 } from "@/lib/compare";
 import { config } from "@/lib/config";
+import { assetListJsonLd } from "@/lib/jsonld";
 import { loadAssets, loadAsset, type AssetView } from "@/lib/data";
 import { readAssetSnapshot, saveAssetSnapshot } from "@/lib/asset-cache";
 import { useAutoRefresh, useRefreshIntervalSetting } from "@/lib/refresh-interval";
