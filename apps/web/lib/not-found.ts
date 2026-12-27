@@ -4,12 +4,7 @@ import { searchEntries, type SearchEntry } from "./search";
 export const NOT_FOUND_SUGGESTION_LIMIT = 6;
 
 /** Useful places to start when nothing has been typed. */
-const STARTING_PAGE_IDS = [
-  "page:/",
-  "page:/reporters/",
-  "page:/report/",
-  "page:/about/",
-] as const;
+const STARTING_PAGE_IDS = ["page:/", "page:/reporters/", "page:/report/", "page:/about/"] as const;
 
 /**
  * What the 404 page offers.

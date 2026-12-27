@@ -9,7 +9,6 @@ import { config, explorer } from "@/lib/config";
 import { loadIndexerStatus, type IndexerStatus } from "@/lib/data";
 import { handleGlobalShortcut } from "@/lib/keyboard-shortcuts";
 import { RPC_POLL_MS, loadRpcStatus, rpcStatusLabel, type RpcStatus } from "@/lib/rpc-status";
-import { toggleTheme } from "@/lib/theme";
 import { SearchPalette } from "./SearchPalette";
 import { ShortcutDialog } from "./ShortcutDialog";
 import { ThemeToggle } from "./ThemeToggle";
@@ -173,8 +172,7 @@ export function Header() {
             aria-keyshortcuts="?"
             onClick={openShortcuts}
           >
-            Shortcuts{" "}
-            <kbd aria-hidden="true">?</kbd>
+            Shortcuts <kbd aria-hidden="true">?</kbd>
           </button>
           <ThemeToggle />
           <button

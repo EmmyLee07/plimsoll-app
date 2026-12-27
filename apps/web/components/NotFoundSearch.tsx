@@ -3,12 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { notFoundSuggestions } from "@/lib/not-found";
-import {
-  DOC_ENTRIES,
-  KIND_LABELS,
-  PAGE_ENTRIES,
-  type SearchEntry,
-} from "@/lib/search";
+import { DOC_ENTRIES, KIND_LABELS, PAGE_ENTRIES, type SearchEntry } from "@/lib/search";
 import { loadSearchData, type SearchData } from "@/lib/search-data";
 
 const STATIC_ENTRIES: readonly SearchEntry[] = [...PAGE_ENTRIES, ...DOC_ENTRIES];

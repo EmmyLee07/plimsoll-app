@@ -60,8 +60,8 @@ export function ShortcutDialog({
         <div>
           <h2 id="shortcut-dialog-title">Keyboard shortcuts</h2>
           <p id="shortcut-dialog-description" className="sub">
-            These shortcuts work anywhere on the page, except while you are typing in a text
-            field. The search shortcut works everywhere.
+            These shortcuts work anywhere on the page, except while you are typing in a text field.
+            The search shortcut works everywhere.
           </p>
         </div>
         <button type="button" className="secondary" autoFocus onClick={onRequestClose}>

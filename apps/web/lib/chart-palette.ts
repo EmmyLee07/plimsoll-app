@@ -34,9 +34,7 @@ export function parseChartPalette(value: string | null | undefined): ChartPalett
 }
 
 /** The saved palette, or the default when nothing usable is stored. */
-export function getStoredChartPalette(
-  storage?: Pick<Storage, "getItem">,
-): ChartPalette {
+export function getStoredChartPalette(storage?: Pick<Storage, "getItem">): ChartPalette {
   try {
     const store = storage ?? (typeof window !== "undefined" ? window.localStorage : undefined);
     if (!store) return DEFAULT_CHART_PALETTE;
@@ -90,4 +88,3 @@ export const CHART_PALETTE_SCRIPT = `(function() {
     document.documentElement.setAttribute("data-chart-palette", palette);
   } catch (e) {}
 })();`;
-

@@ -7,6 +7,8 @@ import type { IndexerWebhook } from "@plimsoll/sdk";
 import { indexer, loadAssets, type AssetView } from "@/lib/data";
 import { RefreshControls } from "@/components/RefreshControls";
 import { CsvExportButton } from "@/components/CsvExportButton";
+import { CHART_PALETTE_OPTIONS, type ChartPalette } from "@/lib/chart-palette";
+import { useChartPaletteSetting } from "@/lib/use-chart-palette";
 import { useRefreshIntervalSetting } from "@/lib/refresh-interval";
 import { buttonLabel, noticeFor, runWebhookTest, type WebhookTestState } from "@/lib/webhook-test";
 
